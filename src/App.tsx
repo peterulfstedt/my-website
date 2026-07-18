@@ -19,6 +19,26 @@ const NAV_LINKS = ['About', 'Experience', 'Skills', 'Projects', 'Contact'];
 
 const EXPERIENCE = [
   {
+    role: 'Volvo Studio Operations Lead',
+    company: 'Nordic Tech Week',
+    period: 'Jun 2026 - Present',
+    color: 'from-purple-500 to-indigo-500',
+    bullets: [
+      'Operating as the right hand to the COO, managing core operations and cross-functional team coordination.',
+      'Leading operations for the Volvo Studios.',
+    ],
+  },
+  {
+    role: 'Security Officer',
+    company: 'Securitas Sverige AB',
+    period: 'Jun 2026 - Present',
+    color: 'from-indigo-500 to-cyan-500',
+    bullets: [
+      'Managed physical security, access control, and operational safety of client assets and infrastructure.',
+      'Conducted mobile and static night patrols, serving as the first responder to security breaches and technical alarms.',
+    ],
+  },
+  {
     role: 'AI Technical Specialist',
     company: 'Invisible Technologies',
     period: '2026 - Present',
