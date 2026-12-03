@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  BookOpen,
+  Check,
   Code2,
+  Copy,
   Cpu,
   Database,
+  ExternalLink,
   Globe,
   GraduationCap,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   Server,
   Shield,
   Terminal,
   Wrench,
 } from 'lucide-react';
 
-const NAV_LINKS = ['About', 'Experience', 'Skills', 'Projects', 'Contact'];
+const NAV_LINKS = ['About', 'Experience', 'Skills', 'Projects', 'Writing', 'Contact'];
 
 const EXPERIENCE = [
   {
@@ -70,7 +73,7 @@ const EXPERIENCE = [
   },
   {
     role: 'Operations Supervisor',
-    company: 'Finnish Defense Forces',
+    company: 'Finnish Defence Forces',
     period: '2023 – 2024',
     color: 'from-green-500 to-emerald-600',
     bullets: [
@@ -113,6 +116,27 @@ const SKILLS = [
   },
 ];
 
+const PUBLICATIONS = [
+  {
+    title: 'Limitations of Scalar Composite Benchmarks in Evaluating Autonomous AI Agents',
+    date: 'December 2026',
+    venue: 'Zenodo Preprint · CC BY 4.0',
+    doi: '10.5281/zenodo.24786228',
+    url: 'https://doi.org/10.5281/zenodo.24786228',
+    summary:
+      'An analysis of why single-number composite AI leaderboards break down for long-horizon autonomous agents—examining arbitrary pillar weighting, moving baselines, binary pass/fail blindness to asymmetric error costs, and unitless abstraction—compared against METR’s human-calibrated task-completion time horizon framework.',
+    tags: ['AI Evaluation', 'Autonomous Agents', 'METR Time Horizons', 'Benchmarking'],
+    bibtex: `@misc{ulfstedt2026limitations,
+  author       = {Ulfstedt, Peter},
+  title        = {Limitations of Scalar Composite Benchmarks in Evaluating Autonomous AI Agents},
+  year         = {2026},
+  month        = {December},
+  doi          = {10.5281/zenodo.24786228},
+  url          = {https://doi.org/10.5281/zenodo.24786228}
+}`,
+  },
+];
+
 function useInView(threshold = 0.12) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -146,9 +170,11 @@ function SectionTitle({ label, title }: { label: string; title: string }) {
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [copiedDoi, setCopiedDoi] = useState<string | null>(null);
   const expSection = useInView();
   const skillsSection = useInView();
   const projectSection = useInView();
+  const writingSection = useInView();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -158,6 +184,12 @@ export default function App() {
 
   const scrollTo = (id: string) => {
     document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleCopyBibtex = (doi: string, bibtex: string) => {
+    navigator.clipboard.writeText(bibtex);
+    setCopiedDoi(doi);
+    setTimeout(() => setCopiedDoi(null), 2000);
   };
 
   return (
@@ -260,10 +292,10 @@ export default function App() {
               Connect on LinkedIn
             </a>
             <button
-              onClick={() => scrollTo('Experience')}
+              onClick={() => scrollTo('Writing')}
               className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10 hover:border-white/20 active:scale-95"
             >
-              View Experience
+              Read Essays
             </button>
           </div>
         </div>
@@ -434,8 +466,95 @@ export default function App() {
         </div>
       </section>
 
+      {/* WRITING & PUBLICATIONS */}
+      <section id="writing" className="border-t border-white/5 bg-white/[0.01] py-24 px-6">
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle label="Research & Essays" title="Writing" />
+          <div
+            ref={writingSection.ref}
+            className={`space-y-6 transition-all duration-700 ${
+              writingSection.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {PUBLICATIONS.map((pub) => (
+              <article
+                key={pub.doi}
+                className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] p-8 transition-all hover:border-cyan-500/20"
+              >
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                      <BookOpen size={18} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-medium text-cyan-400">{pub.venue}</p>
+                      <p className="text-xs text-gray-500">DOI: {pub.doi}</p>
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
+                    {pub.date}
+                  </span>
+                </div>
+
+                <h3 className="mb-3 text-xl font-bold leading-snug text-white">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-cyan-400"
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+
+                <p className="mb-5 text-sm leading-relaxed text-gray-400">{pub.summary}</p>
+
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {pub.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/8 bg-white/5 px-2.5 py-0.5 text-xs text-gray-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2 text-xs font-semibold text-[#0a0a0f] transition-all hover:bg-cyan-400 active:scale-95"
+                  >
+                    Read Paper on Zenodo
+                    <ExternalLink size={13} />
+                  </a>
+                  <button
+                    onClick={() => handleCopyBibtex(pub.doi, pub.bibtex)}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10 active:scale-95"
+                  >
+                    {copiedDoi === pub.doi ? (
+                      <>
+                        <Check size={13} className="text-emerald-400" />
+                        Copied BibTeX
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} />
+                        Copy BibTeX
+                      </>
+                    )}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CONTACT */}
-      <section id="contact" className="border-t border-white/5 bg-white/[0.01] py-24 px-6">
+      <section id="contact" className="border-t border-white/5 py-24 px-6">
         <div className="mx-auto max-w-2xl text-center">
           <SectionTitle label="Get in Touch" title="Contact" />
           <p className="mb-8 text-sm leading-relaxed text-gray-500">
@@ -461,10 +580,6 @@ export default function App() {
             </a>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-            <span className="flex items-center gap-1.5">
-              <Phone size={13} />
-              +358-45-239-0011
-            </span>
             <span className="flex items-center gap-1.5">
               <MapPin size={13} />
               Västerås, Sweden
