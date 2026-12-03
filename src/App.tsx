@@ -24,11 +24,11 @@ const EXPERIENCE = [
   {
     role: 'Volvo Studio Operations Lead',
     company: 'Nordic Tech Week',
-    period: 'Jun 2026 - Present',
+    period: 'Jun 2026 - Sep 2026',
     color: 'from-purple-500 to-indigo-500',
     bullets: [
-      'Operating as the right hand to the COO, managing core operations and cross-functional team coordination.',
-      'Leading operations for the Volvo Studios.',
+      'Operated as the right hand to the COO, managing core operations and cross-functional team coordination.',
+      'Led operations for the Volvo Studios.',
     ],
   },
   {
