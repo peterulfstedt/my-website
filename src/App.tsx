@@ -31,7 +31,7 @@ const EXPERIENCE = [
   {
     role: 'AI Technical Specialist',
     company: 'Invisible Technologies',
-    period: '2026 - Present',
+    period: 'Apr 2026 - Present',
     color: 'from-cyan-500 to-blue-500',
     bullets: [
       'Leading technical evaluations for "Personalization" projects focusing on RLHF, model alignment, and complex reasoning tasks.',
@@ -41,7 +41,7 @@ const EXPERIENCE = [
   {
     role: 'Project Evaluator',
     company: 'Scale AI (Outlier)',
-    period: '2025 - Present',
+    period: 'Apr 2025 - Present',
     color: 'from-teal-500 to-green-500',
     bullets: [
       'Contributed to 8+ projects handling over 80,000 AI data items.',
@@ -61,7 +61,7 @@ const EXPERIENCE = [
   {
     role: 'Language Data & Quality Reviewer',
     company: 'Uber AI Solutions',
-    period: '2026 - Aug 2026',
+    period: 'Mar 2026 - Aug 2026',
     color: 'from-blue-500 to-teal-500',
     bullets: [
       'Labeled and structured large volumes of raw conversational data for speech recognition model training.',
@@ -71,7 +71,7 @@ const EXPERIENCE = [
   {
     role: 'Operations Supervisor',
     company: 'Finnish Defence Forces',
-    period: '2023 – 2024',
+    period: 'Jun 2023 – Jul 2024',
     color: 'from-green-500 to-emerald-600',
     bullets: [
       'Operated a high-value military vessel with full responsibility for crew safety and system maintenance.',
@@ -207,10 +207,6 @@ export default function App() {
         <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-blue-600/10 blur-3xl" />
 
         <div className="relative z-10 max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-4 py-1.5 text-xs font-medium tracking-widest text-cyan-400 uppercase">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
-            Available for opportunities
-          </div>
           <h1 className="mb-4 text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl">
             Peter
             <br />
@@ -447,7 +443,7 @@ export default function App() {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="relative z-10 flex flex-wrap items-center gap-3">
                   <a
                     href={pub.url}
                     target="_blank"
@@ -485,8 +481,7 @@ export default function App() {
         <div className="mx-auto max-w-2xl text-center">
           <SectionTitle label="Get in Touch" title="Contact" />
           <p className="mb-8 text-sm leading-relaxed text-gray-500">
-            Open to AI/ML roles, research collaborations, and freelance projects. Reach out via LinkedIn or
-            email.
+            Feel free to reach out via LinkedIn or email.
           </p>
           <div className="mb-10 flex flex-wrap justify-center gap-4">
             <a
