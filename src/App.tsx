@@ -86,7 +86,7 @@ const PUBLICATIONS = [
     date: 'December 2026',
     venue: 'Zenodo Preprint · CC BY 4.0',
     doi: '10.5281/zenodo.24786228',
-    url: 'https://doi.org/10.5281/zenodo.24786228',
+    url: 'https://zenodo.org/records/24786228',
     summary:
       'An analysis of why single-number composite AI leaderboards break down for long-horizon autonomous agents—examining arbitrary pillar weighting, moving baselines, binary pass/fail blindness to asymmetric error costs, and unitless abstraction—compared against METR’s human-calibrated task-completion time horizon framework.',
     tags: ['AI Evaluation', 'Autonomous Agents', 'METR Time Horizons', 'Benchmarking'],
