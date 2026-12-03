@@ -259,9 +259,10 @@ export default function App() {
             Computer Science Student &amp; AI Technical Specialist
           </p>
           <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-gray-500">
-            CS student at Mälardalen University with 1 year of hands-on AI industry experience —
-            specializing in RLHF, model alignment, and building private inference infrastructure.
-            Combining technical depth with high-responsibility leadership from the Finnish Defence Forces.
+            I'm a computer science student at Mälardalen University interested in how large language models are evaluated, 
+            aligned, and run locally on real hardware. Outside of studying, I've spent the past year working on AI evaluation and data quality, 
+            alongside operations roles in Nordic Tech Week and the Finnish Defence Forces. 
+            Most of my free time goes toward tinkering with local inference setups, Linux, and hardware repairs.
           </p>
 
           <div className="mb-10 flex flex-wrap items-center justify-center gap-3 text-sm text-gray-500">
