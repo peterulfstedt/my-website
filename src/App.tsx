@@ -31,7 +31,7 @@ const EXPERIENCE = [
   {
     role: 'AI Technical Specialist',
     company: 'Invisible Technologies',
-    period: 'Apr 2026 - Present',
+    period: '2026 - Present',
     color: 'from-cyan-500 to-blue-500',
     bullets: [
       'Leading technical evaluations for "Personalization" projects focusing on RLHF, model alignment, and complex reasoning tasks.',
@@ -41,7 +41,7 @@ const EXPERIENCE = [
   {
     role: 'Project Evaluator',
     company: 'Scale AI (Outlier)',
-    period: 'Apr 2025 - Present',
+    period: '2025 - Present',
     color: 'from-teal-500 to-green-500',
     bullets: [
       'Contributed to 8+ projects handling over 80,000 AI data items.',
@@ -61,7 +61,7 @@ const EXPERIENCE = [
   {
     role: 'Language Data & Quality Reviewer',
     company: 'Uber AI Solutions',
-    period: 'Mar 2026 - Aug 2026',
+    period: '2026 - Aug 2026',
     color: 'from-blue-500 to-teal-500',
     bullets: [
       'Labeled and structured large volumes of raw conversational data for speech recognition model training.',
@@ -71,7 +71,7 @@ const EXPERIENCE = [
   {
     role: 'Operations Supervisor',
     company: 'Finnish Defence Forces',
-    period: 'Jun 2023 – Jul 2024',
+    period: '2023 – 2024',
     color: 'from-green-500 to-emerald-600',
     bullets: [
       'Operated a high-value military vessel with full responsibility for crew safety and system maintenance.',
@@ -222,11 +222,10 @@ export default function App() {
             Computer Science Student &amp; AI Technical Specialist
           </p>
           <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-gray-500">
-            I&apos;m a computer science student at Mälardalen University interested in how large language
-            models are evaluated, aligned, and run locally on real hardware. Alongside my studies,
-            I&apos;ve spent the past year working on AI evaluation and data quality, following earlier
-            operations roles at Nordic Tech Week and in the Finnish Defence Forces. Most of my free time
-            goes toward tinkering with local inference setups, Linux, and hardware repairs.
+            I&apos;m a computer science student at Mälardalen University interested in how large language models are evaluated, 
+            aligned, and run locally on real hardware. Outside of studying, I&apos;ve spent the past year working on AI evaluation and data quality, 
+            alongside operations roles in Nordic Tech Week and the Finnish Defence Forces. 
+            Most of my free time goes toward tinkering with local inference setups, Linux, and hardware repairs.
           </p>
 
           <div className="mb-10 flex flex-wrap items-center justify-center gap-3 text-sm text-gray-500">
@@ -284,3 +283,242 @@ export default function App() {
                   className={`relative flex gap-6 md:gap-0 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
                   <div className="relative z-10 mt-1 flex-shrink-0 md:absolute md:left-1/2 md:top-4 md:-translate-x-1/2">
+                    <div className={`h-4 w-4 rounded-full bg-gradient-to-br ${exp.color} ring-4 ring-[#0a0a0f]`} />
+                  </div>
+                  <div
+                    className={`ml-8 w-full rounded-xl border border-white/5 bg-white/[0.03] p-6 backdrop-blur transition-all hover:border-white/10 hover:bg-white/[0.05] md:ml-0 md:w-[calc(50%-2rem)] ${
+                      i % 2 === 0 ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'
+                    }`}
+                  >
+                    <div className="mb-1 flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-semibold text-white">{exp.role}</h3>
+                        <p
+                          className={`text-sm bg-gradient-to-r ${exp.color} bg-clip-text text-transparent font-medium`}
+                        >
+                          {exp.company}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-gray-500">
+                        {exp.period}
+                      </span>
+                    </div>
+                    <ul className="mt-3 space-y-1.5">
+                      {exp.bullets.map((b, j) => (
+                        <li key={j} className="flex gap-2 text-sm leading-relaxed text-gray-400">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-500" />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="border-t border-white/5 bg-white/[0.01] py-24 px-6">
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle label="Work" title="Featured Project" />
+          <div
+            ref={projectSection.ref}
+            className={`transition-all duration-700 ${
+              projectSection.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <div className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] p-8 transition-all hover:border-cyan-500/20">
+              <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-cyan-600/10 blur-3xl" />
+              <div className="relative z-10">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10">
+                    <Server size={20} className="text-cyan-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">
+                      Private AI Inference Server &amp; Local Cluster
+                    </h3>
+                    <p className="text-xs text-gray-500">On-premise LLM infrastructure</p>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    {
+                      icon: <Terminal size={14} />,
+                      label: 'Architecture',
+                      text: 'High-performance on-premise AI ecosystem using Ollama and Open WebUI for cloud-independent LLM inference.',
+                    },
+                    {
+                      icon: <Cpu size={14} />,
+                      label: 'Hardware',
+                      text: 'NVIDIA GPU/CUDA acceleration with specialized VRAM allocation and hardware-level tuning for RAG workloads.',
+                    },
+                    {
+                      icon: <Shield size={14} />,
+                      label: 'Security',
+                      text: 'Air-gapped data strategy for processing sensitive legal and financial documents with zero external data leakage.',
+                    },
+                    {
+                      icon: <Database size={14} />,
+                      label: 'Deployment',
+                      text: 'Containerized via CasaOS on Linux (Pop!_OS) with Open WebUI providing a production-grade chat interface.',
+                    },
+                  ].map((item, i) => (
+                    <div key={i} className="rounded-lg border border-white/5 bg-white/[0.03] p-4">
+                      <div className="mb-1.5 flex items-center gap-1.5 text-cyan-400">
+                        {item.icon}
+                        <span className="text-xs font-semibold uppercase tracking-wider">{item.label}</span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-gray-400">{item.text}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {['Ollama', 'CUDA', 'RAG', 'CasaOS', 'Linux', 'Open WebUI', 'LLM'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-cyan-500/20 bg-cyan-500/5 px-3 py-1 text-xs font-medium text-cyan-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WRITING & PUBLICATIONS */}
+      <section id="writing" className="border-t border-white/5 py-24 px-6">
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle label="Research & Essays" title="Writing" />
+          <div
+            ref={writingSection.ref}
+            className={`space-y-6 transition-all duration-700 ${
+              writingSection.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {PUBLICATIONS.map((pub) => (
+              <article
+                key={pub.doi}
+                className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] p-8 transition-all hover:border-cyan-500/20"
+              >
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                      <BookOpen size={18} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-medium text-cyan-400">{pub.venue}</p>
+                      <p className="text-xs text-gray-500">DOI: {pub.doi}</p>
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
+                    {pub.date}
+                  </span>
+                </div>
+
+                <h3 className="mb-3 text-xl font-bold leading-snug text-white">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-cyan-400"
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+
+                <p className="mb-5 text-sm leading-relaxed text-gray-400">{pub.summary}</p>
+
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {pub.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/8 bg-white/5 px-2.5 py-0.5 text-xs text-gray-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2 text-xs font-semibold text-[#0a0a0f] transition-all hover:bg-cyan-400 active:scale-95"
+                  >
+                    Read Paper on Zenodo
+                    <ExternalLink size={13} />
+                  </a>
+                  <button
+                    onClick={() => handleCopyBibtex(pub.doi, pub.bibtex)}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10 active:scale-95"
+                  >
+                    {copiedDoi === pub.doi ? (
+                      <>
+                        <Check size={13} className="text-emerald-400" />
+                        Copied BibTeX
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} />
+                        Copy BibTeX
+                      </>
+                    )}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="border-t border-white/5 bg-white/[0.01] py-24 px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <SectionTitle label="Get in Touch" title="Contact" />
+          <p className="mb-8 text-sm leading-relaxed text-gray-500">
+            Open to AI/ML roles, research collaborations, and freelance projects. Reach out via LinkedIn or
+            email.
+          </p>
+          <div className="mb-10 flex flex-wrap justify-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/peter-j-ulfstedt-401171357"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-3 text-sm font-semibold text-[#0a0a0f] transition-all hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-500/25 active:scale-95"
+            >
+              <Linkedin size={16} />
+              Connect on LinkedIn
+            </a>
+            <a
+              href="mailto:ulfstedtpj@gmail.com"
+              className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10 hover:border-white/20 active:scale-95"
+            >
+              <Mail size={16} />
+              Send an Email
+            </a>
+          </div>
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
+            <span className="flex items-center gap-1.5">
+              <MapPin size={13} />
+              Västerås, Sweden
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/5 py-6 text-center text-xs text-gray-700">
+        &copy; {new Date().getFullYear()} Peter Ulfstedt. All rights reserved.
+      </footer>
+    </div>
+  );
+}
