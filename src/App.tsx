@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Check,
+  Clock,
   Copy,
   Cpu,
   Database,
   ExternalLink,
+  FileText,
   GraduationCap,
   Linkedin,
   Mail,
@@ -13,6 +15,7 @@ import {
   Server,
   Shield,
   Terminal,
+  X,
 } from 'lucide-react';
 
 const NAV_LINKS = ['About', 'Experience', 'Projects', 'Writing', 'Contact'];
@@ -80,13 +83,39 @@ const EXPERIENCE = [
   },
 ];
 
-const PUBLICATIONS = [
+type ContentBlock =
+  | { type: 'h2'; text: string }
+  | { type: 'p'; text: string }
+  | { type: 'quote'; text: string }
+  | { type: 'ul'; items: string[] };
+
+interface WritingItem {
+  id: string;
+  category: 'Research' | 'Essay';
+  title: string;
+  date: string;
+  readTime: string;
+  venue: string;
+  doi?: string;
+  externalUrl?: string;
+  externalLabel?: string;
+  summary: string;
+  tags: string[];
+  bibtex?: string;
+  content: ContentBlock[];
+}
+
+const WRITINGS: WritingItem[] = [
   {
+    id: 'scalar-composite-benchmarks',
+    category: 'Research',
     title: 'Limitations of Scalar Composite Benchmarks in Evaluating Autonomous AI Agents',
     date: 'December 2026',
+    readTime: '8 min read',
     venue: 'Zenodo Preprint · CC BY 4.0',
     doi: '10.5281/zenodo.24786228',
-    url: 'https://zenodo.org/records/24786228',
+    externalUrl: 'https://zenodo.org/records/24786228',
+    externalLabel: 'Zenodo DOI',
     summary:
       'An analysis of why single-number composite AI leaderboards break down for long-horizon autonomous agents—examining arbitrary pillar weighting, moving baselines, binary pass/fail blindness to asymmetric error costs, and unitless abstraction—compared against METR’s human-calibrated task-completion time horizon framework.',
     tags: ['AI Evaluation', 'Autonomous Agents', 'METR Time Horizons', 'Benchmarking'],
@@ -98,7 +127,61 @@ const PUBLICATIONS = [
   doi          = {10.5281/zenodo.24786228},
   url          = {https://doi.org/10.5281/zenodo.24786228}
 }`,
+    // Replace these placeholder blocks with your full essay text
+    content: [
+      {
+        type: 'p',
+        text: 'Paste your full essay introduction here. Visitors can read the entire paper directly on your website without being redirected to Zenodo.',
+      },
+      {
+        type: 'h2',
+        text: '1. The Illusion of Single-Number Leaderboards',
+      },
+      {
+        type: 'p',
+        text: 'Scalar composite benchmarks collapse multidimensional agent behaviors—planning, tool recovery, context retention, and error handling—into a single leaderboard number. While convenient for quick model comparisons, this compression obscures failure modes that only emerge across multi-step trajectories.',
+      },
+      {
+        type: 'quote',
+        text: 'A composite score tells you how often an agent clears static hurdles on average, not whether it can survive a four-hour unscripted engineering workflow without silent state corruption.',
+      },
+      {
+        type: 'h2',
+        text: '2. Four Structural Failure Modes',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Arbitrary Pillar Weighting: Averaging heterogeneous sub-benchmarks implicitly assigns equal operational value to fundamentally different capabilities.',
+          'Moving Baselines & Contamination: Static test suites saturate rapidly, forcing continual benchmark churn that breaks longitudinal comparisons.',
+          'Asymmetric Error Costs: Binary pass/fail scoring treats a harmless formatting slip identically to an irreversible destructive action.',
+          'Unitless Abstraction: A score of 74.2 carries no intuitive operational meaning for deployment teams estimating human-equivalent autonomy.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: '3. Human-Calibrated Task-Completion Time Horizons',
+      },
+      {
+        type: 'p',
+        text: 'By anchoring evaluation against the time a skilled human takes to complete a task end-to-end (such as METR’s time-horizon framework), capability gains become interpretable in real-world operational terms rather than arbitrary percentage points.',
+      },
+    ],
   },
+  // Add future Substack / blog essays right here without needing a DOI or Zenodo link:
+  // {
+  //   id: 'local-inference-notes',
+  //   category: 'Essay',
+  //   title: 'Your Next Essay Title',
+  //   date: 'December 2026',
+  //   readTime: '6 min read',
+  //   venue: 'Essay · Personal Archive',
+  //   summary: 'Short overview shown on the card...',
+  //   tags: ['Local LLMs', 'Systems'],
+  //   content: [
+  //     { type: 'p', text: 'Full essay text goes here...' },
+  //   ],
+  // },
 ];
 
 function useInView(threshold = 0.12) {
@@ -134,7 +217,10 @@ function SectionTitle({ label, title }: { label: string; title: string }) {
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
-  const [copiedDoi, setCopiedDoi] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'All' | 'Research' | 'Essay'>('All');
+  const [selectedEssay, setSelectedEssay] = useState<WritingItem | null>(null);
+
   const expSection = useInView();
   const projectSection = useInView();
   const writingSection = useInView();
@@ -145,21 +231,38 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock background scroll and allow Escape key to close essay reader
+  useEffect(() => {
+    if (!selectedEssay) return;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedEssay(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedEssay]);
+
   const scrollTo = (id: string) => {
     document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleCopyBibtex = (doi: string, bibtex: string) => {
+  const handleCopyBibtex = (id: string, bibtex: string) => {
     navigator.clipboard.writeText(bibtex);
-    setCopiedDoi(doi);
-    setTimeout(() => setCopiedDoi(null), 2000);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
   };
+
+  const filteredWritings =
+    activeTab === 'All' ? WRITINGS : WRITINGS.filter((item) => item.category === activeTab);
 
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-gray-300 antialiased">
       {/* NAV */}
       <header
-        className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+        className={`fixed top-0 z-40 w-full transition-all duration-300 ${
           scrolled
             ? 'bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/5 shadow-lg'
             : 'bg-transparent'
@@ -389,51 +492,75 @@ export default function App() {
         </div>
       </section>
 
-      {/* WRITING & PUBLICATIONS */}
+      {/* WRITING & ESSAYS */}
       <section id="writing" className="border-t border-white/5 py-24 px-6">
         <div className="mx-auto max-w-4xl">
           <SectionTitle label="Research & Essays" title="Writing" />
+
+          {/* Category Filter Tabs (automatically useful once you add more essays) */}
+          {WRITINGS.length > 1 && (
+            <div className="mb-8 flex justify-center gap-2">
+              {(['All', 'Research', 'Essay'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                    activeTab === tab
+                      ? 'bg-cyan-500 text-[#0a0a0f]'
+                      : 'border border-white/10 bg-white/5 text-gray-400 hover:text-white'
+                  }`}
+                >
+                  {tab === 'Essay' ? 'Essays' : tab}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div
             ref={writingSection.ref}
             className={`space-y-6 transition-all duration-700 ${
               writingSection.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            {PUBLICATIONS.map((pub) => (
+            {filteredWritings.map((item) => (
               <article
-                key={pub.doi}
+                key={item.id}
                 className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] p-8 transition-all hover:border-cyan-500/20"
               >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
-                      <BookOpen size={18} />
+                      {item.category === 'Research' ? <BookOpen size={18} /> : <FileText size={18} />}
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-cyan-400">{pub.venue}</p>
-                      <p className="text-xs text-gray-500">DOI: {pub.doi}</p>
+                      <p className="text-xs font-medium text-cyan-400">{item.venue}</p>
+                      {item.doi && <p className="text-xs text-gray-500">DOI: {item.doi}</p>}
                     </div>
                   </div>
-                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
-                    {pub.date}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="flex items-center gap-1 rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
+                      <Clock size={12} className="text-cyan-400" />
+                      {item.readTime}
+                    </span>
+                    <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
+                      {item.date}
+                    </span>
+                  </div>
                 </div>
 
                 <h3 className="mb-3 text-xl font-bold leading-snug text-white">
-                  <a
-                    href={pub.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-cyan-400"
+                  <button
+                    onClick={() => setSelectedEssay(item)}
+                    className="text-left transition-colors hover:text-cyan-400"
                   >
-                    {pub.title}
-                  </a>
+                    {item.title}
+                  </button>
                 </h3>
 
-                <p className="mb-5 text-sm leading-relaxed text-gray-400">{pub.summary}</p>
+                <p className="mb-5 text-sm leading-relaxed text-gray-400">{item.summary}</p>
 
                 <div className="mb-6 flex flex-wrap gap-2">
-                  {pub.tags.map((tag) => (
+                  {item.tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md border border-white/8 bg-white/5 px-2.5 py-0.5 text-xs text-gray-400"
@@ -444,20 +571,149 @@ export default function App() {
                 </div>
 
                 <div className="relative z-10 flex flex-wrap items-center gap-3">
-                  <a
-                    href={pub.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => setSelectedEssay(item)}
                     className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2 text-xs font-semibold text-[#0a0a0f] transition-all hover:bg-cyan-400 active:scale-95"
                   >
-                    Read Paper on Zenodo
-                    <ExternalLink size={13} />
-                  </a>
-                  <button
-                    onClick={() => handleCopyBibtex(pub.doi, pub.bibtex)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10 active:scale-95"
+                    <BookOpen size={13} />
+                    Read Essay
+                  </button>
+
+                  {item.externalUrl && (
+                    <a
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10 active:scale-95"
+                    >
+                      {item.externalLabel || 'External Link'}
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
+
+                  {item.bibtex && (
+                    <button
+                      onClick={() => handleCopyBibtex(item.id, item.bibtex!)}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10 active:scale-95"
+                    >
+                      {copiedId === item.id ? (
+                        <>
+                          <Check size={13} className="text-emerald-400" />
+                          Copied BibTeX
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={13} />
+                          Copy BibTeX
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IN-PAGE ESSAY READER MODAL */}
+      {selectedEssay && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+          onClick={() => setSelectedEssay(null)}
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e16] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Top Bar */}
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#0a0a0f]/90 px-6 py-4">
+              <div className="flex items-center gap-2 text-xs text-cyan-400">
+                <BookOpen size={14} />
+                <span>{selectedEssay.venue}</span>
+                <span className="text-gray-600">·</span>
+                <span className="text-gray-400">{selectedEssay.readTime}</span>
+              </div>
+              <button
+                onClick={() => setSelectedEssay(null)}
+                aria-label="Close reader"
+                className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Essay Body */}
+            <div className="overflow-y-auto px-6 py-8 sm:px-10">
+              <div className="mb-3 text-xs text-gray-500">
+                By Peter Ulfstedt · {selectedEssay.date}
+                {selectedEssay.doi && ` · DOI: ${selectedEssay.doi}`}
+              </div>
+
+              <h1 className="mb-6 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                {selectedEssay.title}
+              </h1>
+
+              <div className="mb-8 flex flex-wrap gap-2 border-b border-white/10 pb-6">
+                {selectedEssay.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-cyan-500/20 bg-cyan-500/5 px-2.5 py-0.5 text-xs text-cyan-300"
                   >
-                    {copiedDoi === pub.doi ? (
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="space-y-5 text-base leading-relaxed text-gray-300">
+                {selectedEssay.content.map((block, index) => {
+                  if (block.type === 'h2') {
+                    return (
+                      <h2 key={index} className="pt-4 text-xl font-bold text-white">
+                        {block.text}
+                      </h2>
+                    );
+                  }
+                  if (block.type === 'quote') {
+                    return (
+                      <blockquote
+                        key={index}
+                        className="border-l-2 border-cyan-500 bg-cyan-500/5 py-3 pr-4 pl-4 text-sm italic text-gray-200 rounded-r-lg"
+                      >
+                        {block.text}
+                      </blockquote>
+                    );
+                  }
+                  if (block.type === 'ul') {
+                    return (
+                      <ul key={index} className="space-y-2.5 pl-1">
+                        {block.items.map((li, idx) => (
+                          <li key={idx} className="flex gap-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                            <span>{li}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  return (
+                    <p key={index} className="text-sm leading-7 text-gray-300 sm:text-base">
+                      {block.text}
+                    </p>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0a0a0f]/90 px-6 py-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {selectedEssay.bibtex && (
+                  <button
+                    onClick={() => handleCopyBibtex(selectedEssay.id, selectedEssay.bibtex!)}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10"
+                  >
+                    {copiedId === selectedEssay.id ? (
                       <>
                         <Check size={13} className="text-emerald-400" />
                         Copied BibTeX
@@ -469,12 +725,29 @@ export default function App() {
                       </>
                     )}
                   </button>
-                </div>
-              </article>
-            ))}
+                )}
+                {selectedEssay.externalUrl && (
+                  <a
+                    href={selectedEssay.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-gray-300 transition-all hover:border-white/20 hover:bg-white/10"
+                  >
+                    View Archival Record ({selectedEssay.externalLabel || 'Zenodo'})
+                    <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
+              <button
+                onClick={() => setSelectedEssay(null)}
+                className="rounded-full bg-cyan-500 px-5 py-1.5 text-xs font-semibold text-[#0a0a0f] transition-all hover:bg-cyan-400"
+              >
+                Done Reading
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      )}
 
       {/* CONTACT */}
       <section id="contact" className="border-t border-white/5 bg-white/[0.01] py-24 px-6">
